@@ -1,13 +1,13 @@
 ---
 /* ============================================================
-   DCG5521 — PRÓXIMOS ENCONTROS (Terminal Log)
+   DCG5521 — ENCONTROS (Terminal Log)
    Portado de components/dcg5521-events-terminal.tsx
    Dados: src/data/site.json
    ============================================================ */
 import site from '../data/site.json';
 
 const eventos = site.encontros;
-const proximo = eventos[0];
+const proximo = eventos.find((e) => e.status === 'proximo');
 const diasAte = proximo?.data_iso
   ? Math.ceil(
       (new Date(proximo.data_iso).getTime() - Date.now()) / (1000 * 60 * 60 * 24),
@@ -36,7 +36,7 @@ const diasAte = proximo?.data_iso
         <span class="p-cmd">tail -f meetups.log</span>
       </div>
       <h2 class="term-h1" id="titulo-proximos">
-        PRÓXIMOS <span>ENCONTROS</span>
+        <span>ENCONTROS</span>
       </h2>
     </div>
 
@@ -77,19 +77,24 @@ const diasAte = proximo?.data_iso
               <div class="log-ts">
                 <span class="ts-date">{ev.data}</span> <span class="ts-time">{ev.hora}</span>
               </div>
-              <span class={`log-sev sev-${ev.sev.toLowerCase()}`}>{ev.sev}</span>
+              <span class={`log-sev ${ev.status === 'proximo' ? 'sev-warn' : 'sev-info'}`}>{ev.status === 'proximo' ? 'PRÓXIMO' : 'REALIZADO'}</span>
               <div class="log-body">
                 <div class="log-host">
                   [<span class="h-name">dcg5521</span>@{ev.type}]
                 </div>
                 <div class="log-title">{ev.tema}</div>
                 <div class="log-meta">
-                  <span>
-                    <span class="m-icon">⚒</span> {ev.local}
-                  </span>
-                  <span>
-                    <span class="m-icon">📍</span> {ev.coords}
-                  </span>
+                  {ev.apresentador && <span>com {ev.apresentador}</span>}
+                  {ev.local && (
+                    <span>
+                      <span class="m-icon">⚒</span> {ev.local}
+                    </span>
+                  )}
+                  {ev.coords && (
+                    <span>
+                      <span class="m-icon">📍</span> {ev.coords}
+                    </span>
+                  )}
                 </div>
               </div>
               <span class="log-cursor" aria-hidden="true">▶</span>

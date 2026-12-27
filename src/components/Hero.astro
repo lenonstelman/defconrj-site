@@ -1,7 +1,7 @@
 ---
 import site from '../data/site.json';
 
-const proximo = site.encontros[0];
+const proximo = site.encontros.find((e) => e.status === 'proximo');
 ---
 
 <section class="hero" data-hero>
@@ -30,7 +30,7 @@ const proximo = site.encontros[0];
     </p>
     <p class="hero__acoes">
       <a class="btn hero__btn" href="#encontros">
-        &gt; PRÓXIMO_ENCONTRO: {proximo.data} &lt;
+        &gt; PRÓXIMO_ENCONTRO: {proximo?.data ?? 'a definir'} &lt;
       </a>
       <a class="link-sec" href="/sobre">nunca participei →</a>
     </p>

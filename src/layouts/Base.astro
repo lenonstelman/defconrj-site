@@ -1,7 +1,6 @@
 ---
 import '../styles/brand.css';
 import site from '../data/site.json';
-import NextMeeting from '../components/NextMeeting.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -42,7 +41,6 @@ const ogImage = new URL('/assets/og.png', Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <NextMeeting />
     <Header />
     <main id="conteudo">
       <slot />
