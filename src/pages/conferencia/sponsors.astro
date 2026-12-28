@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import FormPatrocinio from '../../components/FormPatrocinio.astro';
+import site from '../../data/site.json';
+import ArteBug from '../../components/ArteBug.astro';
+import '../../styles/conferencia.css';
+
+const { links } = site;
+const y = '✓',
+  n = '—';
+const c = [
+  ['Logo no site, nas artes e no telão', y, y, y],
+  ['Menção nas redes e na abertura', y, y, y],
+  ['Logo no crachá e no lanyard', y, y, y],
+  ['Relatório pós-evento com métricas', y, y, y],
+  ['Mesa ou estande', y, y, n],
+  ['Vídeo entre blocos de talks', y, y, n],
+  ['Fala de 5 minutos na abertura', y, n, n],
+  ['Nome em uma village', y, n, n],
+];
+const k = (x: string) => (x === y ? 'y' : x === n ? 'n' : '');
+---
+
+<Base
+  title="Call 4 Sponsors | DCG5521 A Defcon Conference"
+  description="Patrocine a primeira conferência da DCG5521, em junho de 2027, no Rio de Janeiro. Conheça as cotas ROOT, SUDO e USER."
+>
+  <div class="conf">
+    <section class="c-topo">
+      <ArteBug />
+      <div class="container">
+        <p class="prompt">root@rio:~# ./contato --patrocinio</p>
+        <h1>Call 4 Sponsors</h1>
+        <p class="frase">Ajude a colocar de pé a primeira conferência da DCG5521.</p>
+        <p class="corpo">
+          O patrocínio cobre os custos do evento e mantém a entrada gratuita. Em troca, sua marca
+          passa um dia inteiro perto de quem faz segurança no Rio.
+        </p>
+        <p class="acoes">
+          <a class="btn" href="#form">
+            Falar sobre patrocínio
+          </a>
+        </p>
+      </div>
+    </section>
+    <section class="bloco container" style="padding-bottom:3.3rem">
+      <h2>Por que apoiar</h2>
+      <div class="motivos">
+        <div>
+          <h3>Público certo</h3>
+          <p>Esperamos de 300 a 500 pessoas, de quem opera o SOC a quem assina o orçamento.</p>
+        </div>
+        <div>
+          <h3>Primeira edição</h3>
+          <p>Quem apoia agora entra como patrocinador fundador e tem preferência nas próximas.</p>
+        </div>
+        <div>
+          <h3>Conteúdo com curadoria</h3>
+          <p>Sua marca ao lado de talks técnicas, sem pitch de produto no palco.</p>
+        </div>
+        <div>
+          <h3>Conta aberta</h3>
+          <p>
+            Patrocinadores recebem o relatório de uso dos recursos e as métricas em até 14 dias após
+            o evento.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="bloco container">
+        <h2>Cotas</h2>
+        <table class="cotas">
+          <thead>
+            <tr>
+              <th scope="col">Benefício</th>
+              <th scope="col" class="r">
+                ROOT<small>acesso total</small>
+              </th>
+              <th scope="col">
+                SUDO<small>privilégio elevado</small>
+              </th>
+              <th scope="col">
+                USER<small>presença garantida</small>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.map(([a, r, s, u]) => (
+              <tr>
+                <th scope="row">{a}</th>
+                <td class={'r ' + k(r)}>{r}</td>
+                <td class={k(s)}>{s}</td>
+                <td class={k(u)}>{u}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="nota">
+          Contratos assinados até 31 de janeiro de 2027 têm 10% de desconto. Também aceitamos apoio
+          em serviços, como espaço, alimentação, gravação e brindes, enquadrado na cota equivalente.
+        </p>
+      </div>
+    </section>
+    <section class="bloco container duo" id="form" aria-labelledby="titulo-form">
+      <div>
+        <h2 id="titulo-form">Vamos conversar?</h2>
+        <p class="lead">
+          Preencha os campos e a comissão responde com o mídia kit e os valores das cotas.
+        </p>
+        <p>
+          Prefere e-mail?
+          <br />
+          <a href={`mailto:${links.email}`}>{links.email}</a>
+        </p>
+      </div>
+      <FormPatrocinio />
+    </section>
+  </div>
+</Base>

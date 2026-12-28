@@ -1,0 +1,227 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import ArteBug from '../../components/ArteBug.astro';
+import '../../styles/conferencia.css';
+
+const { conferencia, links } = site;
+const v = [
+  [
+    'CTF Village',
+    'Desafios de web, pwn, crypto e forense, com placar ao vivo e premiação no encerramento.',
+  ],
+  [
+    'Red Team & AppSec',
+    'Labs de exploração, bypass e revisão de código, incluindo ataques a sistemas com LLMs e agentes de IA.',
+  ],
+  [
+    'Blue Team & DFIR Dojo',
+    'Detecção, resposta a incidentes e threat hunting em cenários guiados.',
+  ],
+  ['CISO Village', 'Mesas de debate e casos reais para quem lidera segurança.'],
+];
+const f = [
+  ['Quanto custa?', 'Nada. A entrada é gratuita, com inscrição prévia.'],
+  [
+    'Quando abrem as inscrições?',
+    'Depois que data e local forem confirmados. O aviso sai aqui e no grupo do WhatsApp.',
+  ],
+  [
+    'Preciso ser da área?',
+    'Não. Tem conteúdo para quem trabalha com segurança e para quem está chegando.',
+  ],
+  [
+    'É um evento oficial da DEF CON?',
+    'Não. É organizado pela DCG5521, um DEF CON Group independente.',
+  ],
+];
+---
+
+<Base
+  title="DCG5521 A Defcon Conference | Junho de 2027, Rio de Janeiro"
+  description="Um dia de talks técnicas e quatro villages no Rio de Janeiro, em junho de 2027. Entrada gratuita, com inscrição prévia."
+>
+  <div class="conf">
+    <section class="c-hero">
+      <ArteBug />
+      <div class="container">
+        <p class="prompt">root@rio:~# cat evento.md</p>
+        <h1>{conferencia.nome}</h1>
+        <p class="sub-t">{conferencia.subtitulo}</p>
+        <p class="lead">
+          A primeira conferência do DEF CON Group do Rio de Janeiro. Um dia inteiro de talks,
+          villages e gente que gosta de abrir as coisas para ver como funcionam.
+        </p>
+        <p class="acoes">
+          <a class="btn" href="/conferencia/sponsors">
+            Quero patrocinar
+          </a>
+          <a class="btn btn--ghost" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+            Avisos no WhatsApp
+          </a>
+        </p>
+      </div>
+    </section>
+    <div class="faixa-dados">
+      <dl class="dados container">
+        <div>
+          <dt>Quando</dt>
+          <dd>
+            {conferencia.data}
+            <small>{conferencia.data_detalhe}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Onde</dt>
+          <dd>
+            {conferencia.local}
+            <small>{conferencia.local_detalhe}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Entrada</dt>
+          <dd>
+            {conferencia.entrada}
+            <small>{conferencia.entrada_detalhe}</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <section class="bloco container duo">
+      <h2>Um dia para hackear, aprender e compartilhar</h2>
+      <div>
+        <p class="lead">
+          A DCG5521 é a comunidade hacker do Rio ligada à rede mundial de DEF CON Groups. Durante o
+          ano, a gente se encontra em meetups. Em junho de 2027, junta todo mundo no mesmo lugar.
+        </p>
+        <p>
+          O evento é independente, sem fins comerciais e feito por voluntários. O patrocínio paga os
+          custos e mantém a entrada gratuita. As talks são escolhidas por curadoria técnica, nunca
+          por cota de patrocínio.
+        </p>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="bloco container">
+        <h2>O que vai rolar</h2>
+        <div class="tres">
+          <div class="fc">
+            <span class="num">8–10</span>
+            <h3>Talks</h3>
+            <p>Palestras técnicas, escolhidas por chamada aberta. Sem pitch de produto.</p>
+          </div>
+          <div class="fc">
+            <span class="num">4</span>
+            <h3>Villages</h3>
+            <p>Espaços de mão na massa, abertos em paralelo às talks.</p>
+          </div>
+          <div class="fc">
+            <span class="num">1 dia</span>
+            <h3>Comunidade</h3>
+            <p>Café, estandes e corredor. Boa parte da conversa boa acontece fora do auditório.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bloco container">
+      <h2>As villages</h2>
+      <div class="term">
+        <div class="bar">
+          <i></i>
+          <i></i>
+          <i></i>
+          <span>root@rio:~# ls villages/</span>
+        </div>
+        <div class="vil">
+          {v.map(([a, b], i) => (
+            <div>
+              <p class="v">village_0{i + 1}</p>
+              <h3>{a}</h3>
+              <p>{b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="alt noob">
+      <div class="bloco container">
+        <h2>
+          Do n00b
+          <br />
+          ao <em>1337</em>
+        </h2>
+        <p class="lead">
+          Red team, blue team, AppSec, gestão, pesquisa, estudantes e curiosos. Se você está
+          começando, também é para você: curiosidade é o único pré-requisito.
+        </p>
+      </div>
+    </section>
+    <section class="bloco container">
+      <h2>Faça parte</h2>
+      <div class="tres">
+        <div class="fc">
+          <span class="tag tag--on">Aberto</span>
+          <h3>Call 4 Sponsors</h3>
+          <p>Sua marca ajuda a manter a entrada gratuita e chega a quem faz segurança no Rio.</p>
+          <a class="btn" href="/conferencia/sponsors">
+            Quero patrocinar
+          </a>
+        </div>
+        <div class="fc">
+          <span class="tag">Em breve</span>
+          <h3>Call 4 Speakers</h3>
+          <p>
+            Tem uma pesquisa, uma técnica ou uma história de incidente para contar? A chamada abre
+            em breve.
+          </p>
+          <a class="off" href="/conferencia/speakers">
+            Em breve
+          </a>
+        </div>
+        <div class="fc">
+          <span class="tag">Em breve</span>
+          <h3>Call 4 Communities</h3>
+          <p>Sua comunidade pode operar uma village com a gente. A chamada abre em breve.</p>
+          <a class="off" href="/conferencia/communities">
+            Em breve
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="container" style="padding-bottom:5.5rem">
+      <div class="bloco" style="padding:0">
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        {f.map(([a, b]) => (
+          <div>
+            <h3>{a}</h3>
+            <p>{b}</p>
+          </div>
+        ))}
+        <div>
+          <h3>Tem código de conduta?</h3>
+          <p>
+            Tem, e vale para todo mundo: público, palestrantes, equipe e patrocinadores.{' '}
+            <a href="/conduta">Ler o código de conduta</a>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="fim">
+      <div class="container">
+        <h2>
+          A data ainda não saiu.<span>A lista de curiosos já começou.</span>
+        </h2>
+        <p class="acoes">
+          <a class="btn" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+            Entrar no WhatsApp
+          </a>
+          <a class="btn btn--ghost" href={`mailto:${links.email}`}>
+            Falar com a organização
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

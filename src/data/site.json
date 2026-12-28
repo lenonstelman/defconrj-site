@@ -35,6 +35,17 @@
     "instagram": "",
     "linkedin": "https://www.linkedin.com/company/defcon-rio-de-janeiro",
     "github": "https://github.com/dcg5521",
-    "email": ""
+    "email": "contato@defconrj.com.br"
+  },
+  "conferencia": {
+    "nome": "DCG5521",
+    "subtitulo": "A Defcon Conference",
+    "data": "Junho de 2027",
+    "data_detalhe": "dia a definir",
+    "local": "Rio de Janeiro",
+    "local_detalhe": "local a definir",
+    "entrada": "Gratuita",
+    "entrada_detalhe": "com inscrição prévia",
+    "web3forms_key": ""
   }
 }
