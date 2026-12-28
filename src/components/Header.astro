@@ -1,9 +1,19 @@
 ---
 import site from '../data/site.json';
 
-const atual = Astro.url.pathname;
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
 const itens = [
   { href: '/', label: 'Início' },
+  {
+    href: '/conferencia',
+    label: 'DCG5521 Conference',
+    sub: [
+      { href: '/conferencia', label: 'O evento' },
+      { href: '/conferencia/sponsors', label: 'Call 4 Sponsors', tag: 'Aberto' },
+      { href: '/conferencia/speakers', label: 'Call 4 Speakers', tag: 'Em breve' },
+      { href: '/conferencia/communities', label: 'Call 4 Communities', tag: 'Em breve' },
+    ],
+  },
   { href: '/encontros', label: 'Encontros' },
   { href: '/sobre', label: 'Sobre' },
   { href: '/conduta', label: 'Conduta' },
@@ -13,24 +23,44 @@ const ativo = (href: string) =>
   href === '/' ? atual === '/' : atual.startsWith(href);
 ---
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="logo" href="/" aria-label={`${site.nome_publico} — página inicial`}>
       <img src="/assets/marca/logo-defcon-rj.png" alt="" width="40" height="40" />
       DCG<span>5521</span>
     </a>
-    <nav aria-label="Navegação principal">
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao>
+      Menu
+    </button>
+    <nav id="menu-principal" aria-label="Navegação principal">
       <ul class="menu">
         {
           itens.map((item) => (
-            <li>
+            <li class:list={[{ 'menu__item--sub': item.sub }]}>
               <a
                 href={item.href}
                 class:list={[{ ativo: ativo(item.href) }]}
-                aria-current={ativo(item.href) ? 'page' : undefined}
+                aria-current={atual === item.href ? 'page' : undefined}
               >
                 {item.label}
+                {item.sub && <span aria-hidden="true">▾</span>}
               </a>
+              {item.sub && (
+                <ul class="submenu">
+                  {item.sub.map((s) => (
+                    <li>
+                      <a
+                        href={s.href}
+                        class:list={[{ ativo: atual === s.href }]}
+                        aria-current={atual === s.href ? 'page' : undefined}
+                      >
+                        {s.label}
+                        {s.tag && <span class:list={['tag', { 'tag--on': s.tag === 'Aberto' }]}>{s.tag}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -41,3 +71,29 @@ const ativo = (href: string) =>
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const botao = document.querySelector<HTMLButtonElement>('[data-menu-botao]');
+
+  if (header && botao) {
+    // Sem JavaScript, o menu do celular continua sempre visível.
+    header.classList.add('tem-js');
+
+    const abrir = (aberto: boolean) => {
+      header.classList.toggle('menu-aberto', aberto);
+      botao.setAttribute('aria-expanded', String(aberto));
+    };
+
+    botao.addEventListener('click', () => abrir(botao.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (header.classList.contains('menu-aberto')) {
+        abrir(false);
+        botao.focus();
+      } else if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.submenu')) {
+        document.activeElement.blur();
+      }
+    });
+  }
+</script>

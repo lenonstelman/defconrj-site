@@ -1,0 +1,160 @@
+---
+/* Formulário de patrocínio. Envia pelo Web3Forms para o e-mail da comissão.
+   A chave fica em src/data/site.json > conferencia.web3forms_key.
+   Ela é pública por definição do serviço: só identifica o e-mail de destino. */
+import site from '../data/site.json';
+
+const chave = site.conferencia.web3forms_key;
+const { email } = site.links;
+const interesses = ['ROOT', 'SUDO', 'USER', 'Apoio em serviços', 'Ainda não sei'];
+---
+
+<form class="form" action="https://api.web3forms.com/submit" method="POST" data-form-patrocinio>
+  <input type="hidden" name="access_key" value={chave} />
+  <input type="hidden" name="subject" value="[Patrocínio DCG5521] Novo contato" />
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="form__bot"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <div>
+    <label for="p-nome">Nome</label>
+    <input
+      class="in"
+      id="p-nome"
+      type="text"
+      name="name"
+      autocomplete="name"
+      maxlength="120"
+      required
+    />
+  </div>
+  <div>
+    <label for="p-empresa">Empresa</label>
+    <input
+      class="in"
+      id="p-empresa"
+      type="text"
+      name="empresa"
+      autocomplete="organization"
+      maxlength="120"
+      required
+    />
+  </div>
+  <div>
+    <label for="p-email">E-mail</label>
+    <input
+      class="in"
+      id="p-email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      maxlength="160"
+      required
+    />
+  </div>
+  <div>
+    <label for="p-telefone">
+      Telefone ou WhatsApp <span>(opcional)</span>
+    </label>
+    <input
+      class="in"
+      id="p-telefone"
+      type="tel"
+      name="telefone"
+      autocomplete="tel"
+      maxlength="40"
+    />
+  </div>
+  <div class="w">
+    <label for="p-interesse">Interesse</label>
+    <select class="in" id="p-interesse" name="interesse" required>
+      <option value="">Escolha uma opção</option>
+      {interesses.map((i) => (
+        <option value={i}>{i}</option>
+      ))}
+    </select>
+  </div>
+  <div class="w">
+    <label for="p-mensagem">
+      Mensagem <span>(opcional)</span>
+    </label>
+    <textarea
+      class="in area"
+      id="p-mensagem"
+      name="message"
+      maxlength="3000"
+      placeholder="Conte o que sua empresa gostaria de fazer no evento."
+    ></textarea>
+  </div>
+  <p class="w priv">
+    Usamos seus dados só para responder sobre o patrocínio da DCG5521. O envio passa por um serviço
+    externo de formulários.
+  </p>
+  <div class="w">
+    {chave ? (
+      <button class="btn" type="submit">
+        Enviar para a comissão
+      </button>
+    ) : (
+      <p class="form__status form__status--erro">
+        Formulário em configuração. Escreva para <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    )}
+  </div>
+  <div class="w form__status" role="status" data-status hidden>
+    <p data-msg="ok" hidden>
+      <strong>Recebido.</strong> Sua mensagem chegou à comissão. Vamos responder no e-mail
+      informado.
+    </p>
+    <p data-msg="erro" hidden>
+      <strong>Não foi dessa vez.</strong> O envio falhou. Tente de novo ou escreva para{' '}
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form-patrocinio]');
+  const botao = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+
+  function mostrar(tipo: 'ok' | 'erro' | null) {
+    if (!status) return;
+    status.hidden = tipo === null;
+    status.classList.toggle('form__status--erro', tipo === 'erro');
+    status.querySelectorAll<HTMLElement>('[data-msg]').forEach((p) => {
+      p.hidden = p.dataset.msg !== tipo;
+    });
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!botao || botao.disabled) return;
+
+    const dados = Object.fromEntries(new FormData(form));
+    dados.subject = `[Patrocínio DCG5521] ${dados.empresa}, ${dados.interesse}`;
+    mostrar(null);
+    botao.disabled = true;
+
+    try {
+      const resposta = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(dados),
+      });
+      const corpo = await resposta.json();
+      if (!resposta.ok || !corpo.success) throw new Error(corpo.message);
+      form.reset();
+      mostrar('ok');
+    } catch {
+      mostrar('erro');
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>

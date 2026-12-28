@@ -1,0 +1,139 @@
+---
+/* Pão de Açúcar com "bug": pixels piscando, água tremendo e, de tempos em
+   tempos, um glitch rápido. Sem JavaScript, ou com "reduzir movimento" ligado
+   no aparelho, fica a imagem parada que está no fundo da seção (conferencia.css). */
+---
+
+<canvas class="arte-bug" width="400" height="215" aria-hidden="true" data-arte-bug hidden></canvas>
+
+<script>
+  // ----- Ajustes do efeito -----
+  const QUADRO_MS = 100; // tempo entre quadros
+  const PIXELS_COM_DEFEITO = 26; // quantos piscam ao mesmo tempo
+  const GLITCH_INTERVALO = [3000, 6000]; // pausa entre glitches, em ms
+  const GLITCH_QUADROS = 5; // duração de cada glitch
+
+  const L = 400;
+  const A = 215;
+  const LINHA_DAGUA = 169;
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-arte-bug]');
+  const ctx = canvas?.getContext('2d', { willReadFrequently: true });
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (canvas && ctx && !semMovimento.matches) {
+    const img = new Image();
+    img.onload = () => iniciar(canvas, ctx, img);
+    img.src = '/assets/conferencia/pao-de-acucar.png';
+  }
+
+  function iniciar(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, img: HTMLImageElement) {
+    const sorteio = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, L, A);
+    const quadro = ctx.getImageData(0, 0, L, A);
+    const tela = new Uint32Array(quadro.data.buffer);
+    const base = tela.slice();
+
+    const PRETO = base[0];
+    const VERMELHO = base[90 * L + 250];
+    const acesos: number[] = [];
+    const estrelas: { i: number; apagada: boolean }[] = [];
+    base.forEach((cor, i) => {
+      if (cor === PRETO) return;
+      acesos.push(i);
+      const vizinhos = [i - 1, i + 1, i - L, i + L, i - L - 1, i - L + 1, i + L - 1, i + L + 1];
+      const noCeu = i < 115 * L;
+      if (noCeu && cor !== VERMELHO && vizinhos.every((v) => (base[v] ?? PRETO) === PRETO)) {
+        estrelas.push({ i, apagada: false });
+      }
+    });
+
+    const novoDefeito = () => ({
+      i: acesos[sorteio(0, acesos.length - 1)] + sorteio(-3, 3),
+      largura: sorteio(1, 4),
+      altura: sorteio(1, 2),
+      vida: sorteio(2, 7),
+    });
+    const defeitos = Array.from({ length: PIXELS_COM_DEFEITO }, novoDefeito);
+    const ondas = new Int8Array(A);
+    let glitch = 0;
+    let proximoGlitch = performance.now() + 1500;
+
+    const deslocar = (y: number, dx: number) => {
+      for (let x = 0; x < L; x++) {
+        const origem = x - dx;
+        tela[y * L + x] = origem >= 0 && origem < L ? base[y * L + origem] : PRETO;
+      }
+    };
+
+    function desenhar(agora: number) {
+      tela.set(base);
+
+      for (const e of estrelas) {
+        if (Math.random() < (e.apagada ? 0.25 : 0.03)) e.apagada = !e.apagada;
+        if (e.apagada) tela[e.i] = PRETO;
+      }
+
+      for (let y = LINHA_DAGUA; y < A; y++) {
+        if (Math.random() < 0.12) ondas[y] = sorteio(-2, 2);
+        if (ondas[y]) deslocar(y, ondas[y]);
+      }
+
+      defeitos.forEach((d, n) => {
+        for (let y = 0; y < d.altura; y++) {
+          for (let x = 0; x < d.largura; x++) {
+            const p = d.i + y * L + x;
+            if (p >= 0 && p < tela.length) tela[p] = base[p] === VERMELHO ? PRETO : VERMELHO;
+          }
+        }
+        if (--d.vida <= 0) defeitos[n] = novoDefeito();
+      });
+
+      if (agora >= proximoGlitch) {
+        glitch = GLITCH_QUADROS;
+        proximoGlitch = agora + sorteio(GLITCH_INTERVALO[0], GLITCH_INTERVALO[1]);
+      }
+      if (glitch > 0) {
+        glitch--;
+        for (let f = sorteio(4, 7); f > 0; f--) {
+          const inicio = sorteio(30, 165);
+          const dx = sorteio(4, 18) * (Math.random() < 0.5 ? -1 : 1);
+          for (let y = inicio; y < inicio + sorteio(2, 8); y++) deslocar(y, dx);
+        }
+      }
+
+      ctx.putImageData(quadro, 0, 0);
+    }
+
+    // Só anima com a arte visível na tela
+    let visivel = true;
+    let ultimo = 0;
+    let raf = 0;
+    const ciclo = (agora: number) => {
+      if (agora - ultimo >= QUADRO_MS) {
+        ultimo = agora;
+        desenhar(agora);
+      }
+      raf = requestAnimationFrame(ciclo);
+    };
+    const atualizar = () => {
+      cancelAnimationFrame(raf);
+      if (semMovimento.matches) {
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(base.slice().buffer), L, A), 0, 0);
+      } else if (visivel) {
+        raf = requestAnimationFrame(ciclo);
+      }
+    };
+
+    canvas.hidden = false;
+    canvas.parentElement?.classList.add('com-bug');
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      atualizar();
+    }).observe(canvas);
+    semMovimento.addEventListener('change', atualizar);
+    atualizar();
+  }
+</script>

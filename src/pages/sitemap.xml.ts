@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const rotas = ['/', '/sobre/', '/encontros/', '/conduta/', '/contato/'];
+const rotas = ['/', '/sobre/', '/encontros/', '/conduta/', '/contato/', '/conferencia/', '/conferencia/sponsors/', '/conferencia/speakers/', '/conferencia/communities/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://defconrj.com.br');

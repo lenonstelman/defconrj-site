@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import ArteBug from '../../components/ArteBug.astro';
+import '../../styles/conferencia.css';
+
+const { links } = site;
+---
+
+<Base
+  title="Call 4 Speakers | DCG5521 A Defcon Conference"
+  description="A chamada de palestras da DCG5521 A Defcon Conference abre em breve."
+>
+  <div class="conf">
+    <section class="c-topo">
+      <ArteBug />
+      <div class="container">
+        <p class="prompt">root@rio:~# ./call4speakers.sh --status</p>
+        <h1>Call 4 Speakers</h1>
+        <span class="tag">Em breve</span>
+        <p class="frase">Break the assumptions.</p>
+        <p class="corpo">
+          Vamos abrir a chamada para as talks da DCG5521. Vale pesquisa, técnica nova, ferramenta
+          própria, incidente real ou aquilo que todo mundo repete e ninguém testou.
+        </p>
+        <p class="corpo">Nunca palestrou? Pode mandar proposta também. O que conta é o conteúdo.</p>
+        <p class="acoes">
+          <a class="btn" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+            Quero saber quando abrir
+          </a>
+        </p>
+      </div>
+    </section>
+    <section class="bloco container">
+      <div class="breve" style="--n:3">
+        <div>
+          <h3>Formato previsto</h3>
+          <p>Talks de 30 a 40 minutos.</p>
+        </div>
+        <div>
+          <h3>Seleção</h3>
+          <p>Curadoria técnica, com a mesma regra para todo mundo.</p>
+        </div>
+        <div>
+          <h3>Fora do escopo</h3>
+          <p>Pitch de produto.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

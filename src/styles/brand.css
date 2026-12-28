@@ -3895,3 +3895,135 @@ a.box:hover {
     opacity: 0;
   }
 }
+
+/* ---------- Menu com sub-itens (DCG5521 Conference) ---------- */
+
+.tag {
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid #6a6a6a;
+  color: #d0d0d0;
+  padding: 0.12rem 0.5rem;
+  white-space: nowrap;
+}
+
+.tag--on {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  color: var(--preto);
+}
+
+.menu a {
+  white-space: nowrap;
+}
+
+.menu__item--sub {
+  position: relative;
+}
+
+.menu__item--sub > a > span {
+  margin-left: 0.4rem;
+}
+
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0;
+  background: #111;
+  border: 1px solid var(--grid);
+  border-top: 2px solid var(--vermelho);
+}
+
+.submenu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1.25rem;
+  color: var(--off-white);
+}
+
+.submenu a:hover,
+.submenu a:focus-visible {
+  background: #1d1d1d;
+}
+
+.menu-botao {
+  display: none;
+  background: none;
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--off-white);
+  border: 1px solid #6a6a6a;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+@media (min-width: 60.01rem) {
+  /* Área invisível que liga o item ao submenu, para ele não fechar no caminho */
+  .menu__item--sub::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    width: 20rem;
+    height: 1.35rem;
+    display: none;
+  }
+
+  .submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    left: -1.25rem;
+    width: 20rem;
+    z-index: 20;
+  }
+
+  .menu__item--sub:hover::after,
+  .menu__item--sub:hover .submenu,
+  .menu__item--sub:focus-within .submenu {
+    display: block;
+  }
+}
+
+@media (max-width: 60rem) {
+  .tem-js .menu-botao {
+    display: block;
+  }
+
+  .tem-js nav {
+    display: none;
+  }
+
+  .tem-js.menu-aberto nav {
+    display: block;
+    width: 100%;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+  }
+
+  .site-header .menu {
+    display: block;
+    border-top: 1px solid var(--grid);
+    padding-top: 0.4rem;
+  }
+
+  .menu > li > a:not(.btn) {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+  }
+
+  .menu .btn {
+    margin: 1rem 0 0.6rem;
+  }
+
+  .submenu {
+    margin-bottom: 0.5rem;
+  }
+}

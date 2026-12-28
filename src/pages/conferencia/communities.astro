@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import ArteBug from '../../components/ArteBug.astro';
+import '../../styles/conferencia.css';
+
+const { links } = site;
+---
+
+<Base
+  title="Call 4 Communities | DCG5521 A Defcon Conference"
+  description="A chamada de comunidades para as villages da DCG5521 abre em breve."
+>
+  <div class="conf">
+    <section class="c-topo">
+      <ArteBug />
+      <div class="container">
+        <p class="prompt">root@rio:~# ./call4communities.sh --status</p>
+        <h1>Call 4 Communities</h1>
+        <span class="tag">Em breve</span>
+        <p class="frase">Build the community.</p>
+        <p class="corpo">
+          Vamos chamar comunidades de tecnologia e segurança para construir as villages com a gente.
+        </p>
+        <p class="acoes">
+          <a class="btn" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+            Quero saber quando abrir
+          </a>
+        </p>
+      </div>
+    </section>
+    <section class="bloco container">
+      <div class="breve" style="--n:2">
+        <div>
+          <h3>Sua comunidade</h3>
+          <p>Opera a village e propõe as atividades.</p>
+        </div>
+        <div>
+          <h3>A organização</h3>
+          <p>Entrega sala, rede, energia e sinalização.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
