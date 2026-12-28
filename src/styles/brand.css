@@ -383,37 +383,6 @@ a.box:hover {
   }
 }
 
-/* ---------- Faixa PRÓXIMO ENCONTRO (topo de todas as páginas) ---------- */
-
-.faixa-encontro {
-  background: var(--vermelho);
-  color: var(--preto);
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.faixa-encontro__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.9rem;
-  padding-block: 0.55rem;
-}
-
-.faixa-encontro__label {
-  font-weight: 800;
-}
-
-.faixa-encontro__link {
-  color: var(--preto);
-  margin-left: auto;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 /* ---------- Header (menu fixo) ---------- */
 
 .site-header {
@@ -2147,7 +2116,7 @@ a.box:hover {
   color: #444;
   white-space: nowrap;
   padding-top: 0.15rem;
-  min-width: 130px;
+  min-width: 170px;
 }
 
 .ts-date {
@@ -2166,6 +2135,8 @@ a.box:hover {
   letter-spacing: 0.05em;
   white-space: nowrap;
   margin-top: 0.1rem;
+  min-width: 70px;
+  text-align: center;
 }
 
 .sev-info {
@@ -2950,8 +2921,43 @@ a.box:hover {
   color: #888;
 }
 
-.fs-empty-l2 {
-  color: #777;
+.fs-ls + .fs-prompt {
+  margin-top: 1.2rem;
+}
+
+.fs-encontro {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--borda);
+  border-left: 2px solid var(--vermelho);
+}
+
+.fs-encontro__titulo {
+  font-family: var(--fonte-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f2efe9;
+  margin: 0 0 0.8rem;
+  text-transform: none;
+}
+
+.fs-encontro__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin: 0;
+}
+
+.fs-encontro__dados dt {
+  font-size: 0.65rem;
+  color: #888;
+}
+
+.fs-encontro__dados dd {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #f2efe9;
 }
 
 .fs-footer {

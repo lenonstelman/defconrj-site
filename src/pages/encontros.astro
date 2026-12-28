@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 
 const { encontros, recorrencia, nome_publico, sigla } = site;
-const proximo = encontros[0];
+const proximo = encontros.find((e) => e.status === 'proximo');
+const realizados = encontros.filter((e) => e.status === 'realizado').reverse();
 
-const eventJsonLd = proximo.data_iso
+const eventJsonLd = proximo?.data_iso
   ? {
       '@context': 'https://schema.org',
       '@type': 'Event',
@@ -65,19 +66,19 @@ const eventJsonLd = proximo.data_iso
           <div class="meet-data-grid">
             <div class="data-cell">
               <div class="d-label">Data</div>
-              <div class="d-value">{proximo.data}</div>
+              <div class="d-value">{proximo?.data ?? 'a definir'}</div>
             </div>
             <div class="data-cell">
               <div class="d-label">Hora</div>
-              <div class="d-value">{proximo.hora}</div>
+              <div class="d-value">{proximo?.hora ?? 'a definir'}</div>
             </div>
             <div class="data-cell">
               <div class="d-label">Local</div>
-              <div class="d-value accent">{proximo.local}</div>
+              <div class="d-value accent">{proximo?.local ?? 'a definir'}</div>
             </div>
             <div class="data-cell">
               <div class="d-label">Tema</div>
-              <div class="d-value">{proximo.tema}</div>
+              <div class="d-value">{proximo?.tema ?? 'a definir'}</div>
             </div>
           </div>
 
@@ -86,7 +87,7 @@ const eventJsonLd = proximo.data_iso
           <div class="meet-meta">
             <div class="meta-block">
               <div class="m-label">Quem Apresenta</div>
-              <div class="m-value">A definir</div>
+              <div class="m-value">{proximo?.apresentador || 'A definir'}</div>
             </div>
             <div class="meta-block">
               <div class="m-label">O Que Levar</div>
@@ -206,19 +207,33 @@ const eventJsonLd = proximo.data_iso
                   <td class="ls-owner">community</td>
                   <td class="ls-size">12</td>
                   <td class="ls-date">—</td>
-                  <td class="ls-name link">latest -&gt; aguardando primeiro encontro</td>
+                  <td class="ls-name link">latest -&gt; {realizados[0]?.data_iso.slice(0, 10) ?? 'aguardando primeiro encontro'}</td>
                 </tr>
               </tbody>
             </table>
 
-            <div class="fs-empty">
-              <span class="empty-cmd">$</span> find ./archive -type f -name "*.log"
-              <br />
-              <br />
-              <span class="fs-empty-l1">Nenhum encontro arquivado ainda.</span>
-              <br />
-              <span class="fs-empty-l2">O histórico aparece aqui, agrupado por ano e mês.</span>
+            <div class="fs-prompt">
+              <span class="fp-user">root</span>@dcg5521:
+              <span class="fp-path">~/meetups/archive</span>${' '}
+              <span class="p-cmd">cat *.log</span>
             </div>
+
+            {realizados.length === 0 && (
+              <div class="fs-empty">
+                <span class="fs-empty-l1">Nenhum encontro arquivado ainda.</span>
+              </div>
+            )}
+
+            {realizados.map((ev) => (
+              <article class="fs-encontro">
+                <h2 class="fs-encontro__titulo">{ev.tema}</h2>
+                <dl class="fs-encontro__dados">
+                  <div><dt>Data</dt><dd>{ev.data}</dd></div>
+                  <div><dt>Horário</dt><dd>{ev.hora}</dd></div>
+                  <div><dt>Quem apresentou</dt><dd>{ev.apresentador}</dd></div>
+                </dl>
+              </article>
+            ))}
 
             <div class="fs-prompt fs-prompt--fim">
               <span class="fp-user">root</span>@dcg5521:

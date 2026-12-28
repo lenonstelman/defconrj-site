@@ -1,23 +1,37 @@
 {
   "nome_publico": "DEF CON Rio de Janeiro",
   "sigla": "DCG5521",
-  "recorrencia": "encontros mensais — próxima edição em novembro de 2026",
+  "recorrencia": "encontros mensais — próxima edição em fevereiro de 2027",
   "encontros": [
     {
-      "data": "Novembro de 2026",
+      "status": "realizado",
+      "data": "25/11/2026",
+      "hora": "19:00",
+      "local": "",
+      "tema": "Operação de Red Team em Sistema Financeiro",
+      "apresentador": "Lenon Stelman",
+      "data_iso": "2026-11-25T19:00:00-03:00",
+      "type": "meetup",
+      "coords": "",
+      "description": "Primeiro encontro do DCG5521, com apresentação de Lenon Stelman."
+    },
+    {
+      "status": "proximo",
+      "data": "Fevereiro de 2027",
       "hora": "a definir",
       "local": "a definir",
-      "tema": "Primeiro encontro — tema a definir",
+      "tema": "Segundo encontro — tema a definir",
+      "apresentador": "",
       "data_iso": "",
-      "sev": "INFO",
       "type": "meetup",
       "coords": "-22.9068, -43.1729",
-      "description": "Primeiro encontro do DCG5521. A data exata, o horário, o local e o tema serão divulgados em breve nos canais oficiais."
+      "description": "Segundo encontro do DCG5521. A data exata, o horário, o local e o tema serão divulgados em breve nos canais oficiais."
     }
   ],
   "links": {
     "discord": "https://discord.gg/tQVbADjUx",
     "telegram": "https://t.me/+IjTSuW2xtp9mMmE5",
+    "whatsapp": "https://chat.whatsapp.com/GErLYL9rpvaF8P2rZKV63k",
     "instagram": "",
     "linkedin": "https://www.linkedin.com/company/defcon-rio-de-janeiro",
     "github": "https://github.com/dcg5521",
